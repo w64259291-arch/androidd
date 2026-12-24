@@ -41,7 +41,7 @@ class RemoteControlService : Service() {
     private fun conectarWebSocket() {
         // ⚠️ REEMPLAZA ESTA IP POR LA TUYA (la que obtuviste con ipconfig)
         val request = Request.Builder()
-            .url("https://servidor-androidd.onrender.com/") 
+            .url("servidor-androidd.onrender.com") 
             .build()
 
         webSocket = client.newWebSocket(request, object : WebSocketListener() {
