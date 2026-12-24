@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">OídoBT</string>
+    <string name="notification_listener_label">OídoBT — Lector WhatsApp</string>
+    <string name="notification_listener_description">Lee mensajes de texto y reproduce notas de voz de WhatsApp cuando hay audífonos Bluetooth conectados.</string>
+</resources>
