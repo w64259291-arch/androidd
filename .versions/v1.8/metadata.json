@@ -1,0 +1,6 @@
+{
+  "name": "OídoBT",
+  "description": "Lector automático de mensajes y notas de voz de WhatsApp para audífonos Bluetooth con limpieza diaria de archivos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
