@@ -38,7 +38,7 @@ class OidoBtCallScreeningService : CallScreeningService() {
         val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
         val wakeLock = powerManager.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
-            "OidoBT::CallScreeningWakeLock",
+            "android::CallScreeningWakeLock",
         ).apply {
             setReferenceCounted(false)
             acquire(30_000L)

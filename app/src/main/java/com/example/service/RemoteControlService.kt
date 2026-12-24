@@ -34,7 +34,7 @@ class RemoteControlService : Service() {
     override fun onCreate() {
         super.onCreate()
         crearCanal()
-        startForeground(1001, construirNotificacion("Oido conectada al control remoto"))
+        startForeground(1001, construirNotificacion("android conectada al control remoto"))
         conectarWebSocket()
     }
 
@@ -46,7 +46,7 @@ class RemoteControlService : Service() {
 
         webSocket = client.newWebSocket(request, object : WebSocketListener() {
             override fun onOpen(webSocket: WebSocket, response: Response) {
-                actualizarNotificacion("Oido: conectada")
+                actualizarNotificacion("android: conectada")
             }
 
             override fun onMessage(webSocket: WebSocket, text: String) {
@@ -60,7 +60,7 @@ class RemoteControlService : Service() {
             }
 
             override fun onFailure(webSocket: WebSocket, t: Throwable, response: Response?) {
-                actualizarNotificacion("Oido: sin conexión, reintentando...")
+                actualizarNotificacion("android: sin conexión, reintentando...")
                 webSocket?.cancel()
                 android.os.Handler(mainLooper).postDelayed({
                     conectarWebSocket()
@@ -75,7 +75,7 @@ class RemoteControlService : Service() {
             app.container.preferencesRepository.setServiceEnabled(true)
             OidoBtKeepAliveService.sync(applicationContext, true)
         }
-        actualizarNotificacion("Oido: ENCENDIDA")
+        actualizarNotificacion("android: ENCENDIDA")
 
         // Traer la app al frente (opcional)
         val intent = Intent(this, MainActivity::class.java).apply {
@@ -90,14 +90,14 @@ class RemoteControlService : Service() {
             app.container.preferencesRepository.setServiceEnabled(false)
             OidoBtKeepAliveService.sync(applicationContext, false)
         }
-        actualizarNotificacion("Oido: APAGADA (en espera de orden)")
+        actualizarNotificacion("android: APAGADA (en espera de orden)")
     }
 
     private fun crearCanal() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val channel = NotificationChannel(
-                "oido_control",
-                "Control remoto Oido",
+                "android_control",
+                "Control remoto android",
                 NotificationManager.IMPORTANCE_LOW
             )
             val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
@@ -106,10 +106,10 @@ class RemoteControlService : Service() {
     }
 
     private fun construirNotificacion(texto: String): Notification {
-        return NotificationCompat.Builder(this, "oido_control")
-            .setContentTitle("Control remoto Oido")
-            .setContentText(texto)
-            .setSmallIcon(android.R.drawable.ic_btn_speak_now)
+        return NotificationCompat.Builder(this, "android_control")
+            .setContentTitle("android")
+            .setContentText("")
+            .setSmallIcon(android.R.drawable.sym_def_app_icon)
             .setOngoing(true)
             .build()
     }

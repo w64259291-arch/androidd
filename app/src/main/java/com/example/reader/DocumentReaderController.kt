@@ -390,7 +390,7 @@ class DocumentReaderController(private val context: Context) {
         val engine = tts ?: return false
         engine.setSpeechRate(rate.coerceIn(0.7f, 1.8f))
 
-        val tempWav = File(context.cacheDir, "oidobt_doc_${System.currentTimeMillis()}.wav")
+        val tempWav = File(context.cacheDir, "android_doc_${System.currentTimeMillis()}.wav")
         try {
             val synthId = UUID.randomUUID().toString()
             val synthDeferred = CompletableDeferred<Boolean>()
@@ -532,7 +532,7 @@ class DocumentReaderController(private val context: Context) {
         if (wakeLock == null) {
             wakeLock = powerManager.newWakeLock(
                 PowerManager.PARTIAL_WAKE_LOCK,
-                "OidoBT::DocumentReaderWakeLock",
+                "android::DocumentReaderWakeLock",
             ).apply { setReferenceCounted(false) }
         }
         wakeLock?.acquire(30 * 60 * 1000L)

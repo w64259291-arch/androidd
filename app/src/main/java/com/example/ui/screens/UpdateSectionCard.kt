@@ -246,7 +246,7 @@ fun UpdateSectionCard(
                         ) {
                             Text(
                                 text = if (updateState.needsInstallPermission) {
-                                    "v${updateState.versionName} lista. Primero autoriza a OídoBT para instalar actualizaciones."
+                                    "v${updateState.versionName} lista. Primero autoriza a android para instalar actualizaciones."
                                 } else {
                                     "v${updateState.versionName} descargada y verificada. Toca para instalar encima sin perder tus ajustes."
                                 },

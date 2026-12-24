@@ -134,7 +134,7 @@ class WhatsAppAudioListenerService : NotificationListenerService() {
         val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
         val wakeLock = powerManager.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
-            "OidoBT::IncomingNotificationWakeLock",
+            "android::IncomingNotificationWakeLock",
         ).apply {
             setReferenceCounted(false)
             acquire(60_000L)
@@ -449,7 +449,7 @@ class WhatsAppAudioListenerService : NotificationListenerService() {
             val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
             val wakeLock = powerManager.newWakeLock(
                 PowerManager.PARTIAL_WAKE_LOCK,
-                "OidoBT::PendingFlushWakeLock",
+                "android::PendingFlushWakeLock",
             ).apply {
                 setReferenceCounted(false)
                 acquire(delayMs + 20_000L)

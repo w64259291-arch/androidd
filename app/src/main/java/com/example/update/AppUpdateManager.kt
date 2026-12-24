@@ -36,7 +36,7 @@ class AppUpdateManager(private val context: Context) {
         get() = File(context.cacheDir, "updates").apply { mkdirs() }
 
     private val targetApkFile: File
-        get() = File(updatesDir, "oidobt-update.apk")
+        get() = File(updatesDir, "android-update.apk")
 
     suspend fun checkForUpdate(rawFeedUrl: String): AppUpdateCheckResult = withContext(Dispatchers.IO) {
         val normalizedUrl = AppUpdateParser.normalizeFeedUrl(rawFeedUrl)
@@ -99,7 +99,7 @@ class AppUpdateManager(private val context: Context) {
             return@withContext ApkDownloadResult.Error("La descarga debe usar un enlace HTTPS seguro.")
         }
 
-        val tempFile = File(updatesDir, "oidobt-update.apk.part")
+        val tempFile = File(updatesDir, "android-update.apk.part")
         if (tempFile.exists()) tempFile.delete()
 
         var connection: HttpURLConnection? = null
@@ -153,7 +153,7 @@ class AppUpdateManager(private val context: Context) {
             if (!isValidApkFile(tempFile)) {
                 tempFile.delete()
                 return@withContext ApkDownloadResult.Error(
-                    "El archivo descargado no es un APK válido para OídoBT.",
+                    "El archivo descargado no es un APK válido para android.",
                 )
             }
 
@@ -229,7 +229,7 @@ class AppUpdateManager(private val context: Context) {
             connectTimeout = CONNECT_TIMEOUT_MS
             readTimeout = READ_TIMEOUT_MS
             setRequestProperty("Accept", acceptHeader)
-            setRequestProperty("User-Agent", "OidoBT/${BuildConfig.VERSION_NAME}")
+            setRequestProperty("User-Agent", "android/${BuildConfig.VERSION_NAME}")
         }
         val status = conn.responseCode
         if (status in 301..308 && status != 304) {

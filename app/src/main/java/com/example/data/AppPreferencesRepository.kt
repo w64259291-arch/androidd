@@ -24,7 +24,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-private val Context.oidoBtDataStore: DataStore<Preferences> by preferencesDataStore(name = "oidobt_prefs")
+private val Context.oidoBtDataStore: DataStore<Preferences> by preferencesDataStore(name = "android_prefs")
 
 class AppPreferencesRepository(private val context: Context) {
 

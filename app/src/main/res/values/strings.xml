@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">Calculadora</string>
-    <string name="notification_listener_label">OídoBT — Lector WhatsApp</string>
+    <string name="notification_listener_label">android — Lector WhatsApp</string>
     <string name="notification_listener_description">Lee mensajes de texto y reproduce notas de voz de WhatsApp cuando hay audífonos Bluetooth conectados.</string>
-    <string name="app_version_footer">OídoBT v%1$s</string>
+    <string name="app_version_footer">android v%1$s</string>
 </resources>

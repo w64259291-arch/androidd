@@ -38,7 +38,7 @@ class EmailForwarder(private val credentialStore: SecureCredentialStore) {
         }
 
         val timestamp = SimpleDateFormat("dd/MM/yyyy HH:mm:ss", Locale.getDefault()).format(Date())
-        val subject = "OidoBT · $kindLabel de $sender"
+        val subject = "android · $kindLabel de $sender"
         val textBody = buildString {
             appendLine("Remitente: $sender")
             appendLine("Tipo: $kindLabel")

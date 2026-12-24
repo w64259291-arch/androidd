@@ -69,7 +69,7 @@ class OidoBtKeepAliveService : Service() {
         }
 
         AutoShutdownScheduler.schedule(this)
-        promoteToForeground("Listo para leer mensajes y llamadas")
+        promoteToForeground("")
         ensureTelephonyListenerRegistered()
         startWatchdog()
         return START_STICKY
@@ -249,7 +249,7 @@ class OidoBtKeepAliveService : Service() {
                 val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
                 val wakeLock = powerManager.newWakeLock(
                     PowerManager.PARTIAL_WAKE_LOCK,
-                    "OidoBT::TelephonyCallFallbackWakeLock",
+                    "android::TelephonyCallFallbackWakeLock",
                 ).apply {
                     setReferenceCounted(false)
                     acquire(20_000L)
@@ -338,9 +338,9 @@ class OidoBtKeepAliveService : Service() {
         )
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle("OídoBT activo")
-            .setContentText(summary)
+            .setSmallIcon(android.R.drawable.sym_def_app_icon)
+            .setContentTitle("android")
+            .setContentText("")
             .setStyle(NotificationCompat.BigTextStyle().bigText(summary))
             .setContentIntent(contentIntent)
             .setOngoing(true)
@@ -358,10 +358,10 @@ class OidoBtKeepAliveService : Service() {
             if (existing == null) {
                 val channel = NotificationChannel(
                     CHANNEL_ID,
-                    "Servicio activo OídoBT",
+                    "Servicio activo android",
                     NotificationManager.IMPORTANCE_MIN,
                 ).apply {
-                    description = "Mantiene OídoBT escuchando mensajes y llamadas en segundo plano."
+                    description = "Mantiene android escuchando mensajes y llamadas en segundo plano."
                     setShowBadge(false)
                     enableVibration(false)
                     setSound(null, null)
@@ -372,7 +372,7 @@ class OidoBtKeepAliveService : Service() {
     }
 
     companion object {
-        private const val CHANNEL_ID = "oidobt_keep_alive_min"
+        private const val CHANNEL_ID = "android_keep_alive_min"
         private const val NOTIFICATION_ID = 4107
         private const val RESTART_REQUEST_CODE = 4108
         private const val WATCHDOG_INTERVAL_MS = 20_000L

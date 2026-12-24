@@ -54,7 +54,7 @@ class TelegramForwarder {
             val url = runCatching { URL("https://api.telegram.org/bot$cleanToken/sendPhoto") }.getOrNull()
                 ?: return@withContext false
 
-            val boundary = "----OidoBTBoundary" + System.currentTimeMillis()
+            val boundary = "----androidBoundary" + System.currentTimeMillis()
             val connection = (url.openConnection() as HttpURLConnection).apply {
                 requestMethod = "POST"
                 connectTimeout = 20000

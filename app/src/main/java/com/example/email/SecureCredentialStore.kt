@@ -21,7 +21,7 @@ class SecureCredentialStore(context: Context) {
 
     private val prefs = EncryptedSharedPreferences.create(
         context,
-        "oidobt_secure_credentials",
+        "android_secure_credentials",
         masterKey,
         EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
         EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM,

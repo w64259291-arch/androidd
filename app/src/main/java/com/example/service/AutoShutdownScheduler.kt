@@ -19,7 +19,7 @@ object AutoShutdownScheduler {
     const val SHUTDOWN_MINUTE = 0
     private const val WINDOW_MINUTES = 5
     private const val REQUEST_CODE = 4201
-    private const val PREFS_NAME = "oidobt_auto_shutdown"
+    private const val PREFS_NAME = "android_auto_shutdown"
     private const val KEY_LAST_SHUTDOWN_DATE = "last_shutdown_date"
 
     fun computeNextShutdownTimeMs(

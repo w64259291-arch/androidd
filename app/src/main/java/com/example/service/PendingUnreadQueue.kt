@@ -324,7 +324,7 @@ class PendingUnreadQueue(
     }
 
     companion object {
-        private const val PREFS_NAME = "oidobt_handled_notifs"
+        private const val PREFS_NAME = "android_handled_notifs"
         private const val KEY_HANDLED_SIGNATURES = "handled_signatures"
         private const val KEY_HANDLED_DEDUPS = "handled_dedups"
         private const val KEY_CLAIMED_VOICE_NOTES = "claimed_voice_notes"

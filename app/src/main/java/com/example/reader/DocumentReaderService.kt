@@ -68,7 +68,7 @@ class DocumentReaderService : Service() {
     }
 
     private fun initMediaSession() {
-        val session = MediaSession(this, "OidoBTDocumentReader")
+        val session = MediaSession(this, "androidDocumentReader")
         session.setCallback(object : MediaSession.Callback() {
             override fun onPlay() {
                 controller.playOrResume()
@@ -226,9 +226,9 @@ class DocumentReaderService : Service() {
         mediaSession?.sessionToken?.let { style.setMediaSession(it) }
 
         return Notification.Builder(this, CHANNEL_ID)
-            .setSmallIcon(R.mipmap.ic_launcher)
-            .setContentTitle(state.title)
-            .setContentText(statusLine)
+            .setSmallIcon(android.R.drawable.sym_def_app_icon)
+            .setContentTitle("android")
+            .setContentText("")
             .setContentIntent(openPending)
             .setOngoing(state.isPlaying)
             .setOnlyAlertOnce(true)
@@ -286,7 +286,7 @@ class DocumentReaderService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     companion object {
-        const val CHANNEL_ID = "oidobt_document_reader"
+        const val CHANNEL_ID = "android_document_reader"
         const val NOTIFICATION_ID = 8201
 
         const val ACTION_START_OR_SYNC = "com.example.reader.ACTION_START_OR_SYNC"

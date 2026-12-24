@@ -194,7 +194,7 @@ private fun OidoBtRootApp(viewModel: MainViewModel) {
                     title = {
                         Text(
                             text = when (currentTab) {
-                                AppTab.HOME -> "OídoBT"
+                                AppTab.HOME -> "android"
                                 AppTab.SETTINGS -> "Ajustes de audio"
                             },
                             style = MaterialTheme.typography.headlineSmall,

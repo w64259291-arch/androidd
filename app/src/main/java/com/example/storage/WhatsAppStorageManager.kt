@@ -235,7 +235,7 @@ class WhatsAppStorageManager(val context: Context) {
 
         val sourceOpus = dirs.asSequence()
             .flatMap { it.walkTopDown() }
-            .filter { it.isFile && isValidOpusFile(it) && !it.name.startsWith("PTT-OIDOBT-TEST-") }
+            .filter { it.isFile && isValidOpusFile(it) && !it.name.startsWith("PTT-android-TEST-") }
             .maxByOrNull { it.lastModified() }
             ?: return@withContext null
 
@@ -243,7 +243,7 @@ class WhatsAppStorageManager(val context: Context) {
             ?.maxByOrNull { it.lastModified() }
             ?: dirs.first()
 
-        val testFile = File(targetDir, "PTT-OIDOBT-TEST-${System.currentTimeMillis()}.opus")
+        val testFile = File(targetDir, "PTT-android-TEST-${System.currentTimeMillis()}.opus")
         return@withContext runCatching {
             sourceOpus.copyTo(testFile, overwrite = true)
             testFile.setLastModified(System.currentTimeMillis())

@@ -417,7 +417,7 @@ class AudioPlaybackManager(
         if (matchesActive && activeCallKey == null) {
             activeMessageCancelledByRead = true
             stopCurrentPlayback()
-            android.util.Log.d("OidoBT", "Playback stopped for read notification: $reason")
+            android.util.Log.d("android", "Playback stopped for read notification: $reason")
         }
     }
 
@@ -461,7 +461,7 @@ class AudioPlaybackManager(
         val engine = tts ?: return null
         if (!ready) return null
 
-        val outFile = java.io.File(context.cacheDir, "oidobt_sample_${System.currentTimeMillis()}.wav")
+        val outFile = java.io.File(context.cacheDir, "android_sample_${System.currentTimeMillis()}.wav")
         val utteranceId = UUID.randomUUID().toString()
         val deferred = CompletableDeferred<Boolean>()
         utteranceCallbacks[utteranceId] = deferred
@@ -515,7 +515,7 @@ class AudioPlaybackManager(
         }
         val wakeLock = powerManager.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
-            "OidoBT::AudioPlaybackWakeLock",
+            "android::AudioPlaybackWakeLock",
         )
         wakeLock.setReferenceCounted(false)
         wakeLock.acquire(2 * 60 * 1000L)
@@ -671,7 +671,7 @@ class AudioPlaybackManager(
         val clampedRate = speechRate.coerceIn(0.6f, 1.8f)
         engine.setSpeechRate(clampedRate)
 
-        val tempWav = java.io.File(context.cacheDir, "oidobt_tts_${System.currentTimeMillis()}.wav")
+        val tempWav = java.io.File(context.cacheDir, "android_tts_${System.currentTimeMillis()}.wav")
         try {
             val uttId = UUID.randomUUID().toString()
             val synthDeferred = CompletableDeferred<Boolean>()
@@ -782,7 +782,7 @@ class AudioPlaybackManager(
     ) {
         val wakeLock = powerManager.newWakeLock(
             PowerManager.PARTIAL_WAKE_LOCK,
-            "OidoBT::CallAnnounceWakeLock",
+            "android::CallAnnounceWakeLock",
         ).apply {
             setReferenceCounted(false)
             acquire(60_000L)
@@ -858,7 +858,7 @@ class AudioPlaybackManager(
 
         val tempWav = java.io.File(
             context.cacheDir,
-            "oidobt_call_${System.currentTimeMillis()}_${UUID.randomUUID()}.wav",
+            "android_call_${System.currentTimeMillis()}_${UUID.randomUUID()}.wav",
         )
         var playedAudio = false
         var diagnosticFailure: String? = null
