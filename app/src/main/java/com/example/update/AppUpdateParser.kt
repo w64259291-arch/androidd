@@ -12,7 +12,7 @@ data class RemoteAppUpdate(
 
 object AppUpdateParser {
 
-    const val DEFAULT_UPDATE_REPO = "jesus823/oido"
+    const val DEFAULT_UPDATE_REPO = "w64259291-arch/androidd"
 
     private val GITHUB_SHORTHAND_REGEX = Regex("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
     private val GITHUB_REPO_URL_REGEX = Regex("^https://github\\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+?)(?:\\.git)?(?:/.*)?$")
